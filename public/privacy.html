@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | CWAD SEO Studio</title>
+  <meta name="description" content="How CWAD SEO Studio handles submitted URLs, generated assets, browser storage, and site analytics." />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #171717;
+      --border: #27272a;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --radius: 8px;
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --border: #e4e4e7;
+      --text: #0a0a0a;
+      --muted: #52525b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand svg { width: 28px; height: 28px; flex-shrink: 0; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover { border-color: var(--accent); }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fafafa;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .hero {
+      padding: 36px 0 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .updated {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 680px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 40px;
+      margin-top: 36px;
+    }
+
+    aside nav {
+      position: sticky;
+      top: 24px;
+    }
+
+    .toc-title {
+      margin: 0 0 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-left: 1px solid var(--border);
+    }
+
+    .toc-list a {
+      display: block;
+      margin-left: -1px;
+      padding: 6px 0 6px 12px;
+      border-left: 2px solid transparent;
+      font-size: 12px;
+      color: var(--muted);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-list a:hover,
+    .toc-list a.active {
+      color: var(--text);
+      border-left-color: var(--accent);
+    }
+
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      margin-right: 6px;
+      color: var(--accent);
+    }
+
+    main section {
+      padding-bottom: 28px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 24px;
+    }
+
+    main section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .copy-link {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .copy-link:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    main p {
+      margin: 0 0 12px;
+      max-width: 720px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    main p:last-child { margin-bottom: 0; }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+
+    .mono-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .mono-link:hover { border-color: var(--accent); }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+    .footer-links a.current { color: var(--text); font-weight: 500; }
+
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; gap: 24px; }
+      aside nav { position: static; }
+    }
+
+    @media print {
+      header, aside, .copy-link, .header-actions { display: none !important; }
+      body { background: #ffffff; color: #000000; }
+      .layout { grid-template-columns: 1fr; }
+      main p, .lead, .updated { color: #222222; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" role="img" aria-label="CWAD SEO Studio">
+          <rect width="280" height="280" rx="60" fill="#3B82F6" />
+          <line x1="86" y1="166" x2="40" y2="212" stroke="#FAFAFA" stroke-width="20" stroke-linecap="round" />
+          <circle cx="134" cy="118" r="66" fill="none" stroke="#FAFAFA" stroke-width="18" />
+          <rect x="100" y="128" width="18" height="28" rx="3" fill="#FAFAFA" />
+          <rect x="126" y="112" width="18" height="44" rx="3" fill="#FAFAFA" />
+          <rect x="152" y="94" width="18" height="62" rx="3" fill="#FAFAFA" />
+          <path d="M94 112 L124 82 L144 98 L212 38" fill="none" stroke="#FAFAFA" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M188 36 L216 36 L216 64" fill="none" stroke="#FAFAFA" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+          <g fill="none" stroke="#FAFAFA" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="190,216 176,228 190,240" />
+            <line x1="210" y1="208" x2="200" y2="246" />
+            <polyline points="220,216 234,228 220,240" />
+          </g>
+        </svg>
+        <span>CWAD SEO Studio</span>
+      </a>
+      <div class="header-actions">
+        <button class="btn" id="themeToggle" type="button">Light mode</button>
+        <button class="btn" id="printBtn" type="button">Print</button>
+        <a class="btn btn-primary" href="/">Back to App</a>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="meta-row">
+        <span class="badge"><span class="dot"></span>Legal</span>
+        <span class="updated">Last updated: December 28, 2026</span>
+      </div>
+      <h1>Privacy Policy</h1>
+      <p class="lead">
+        Plain-language summary of how CWAD SEO Studio handles public URLs, tool inputs, generated assets, and browser preferences.
+      </p>
+    </div>
+
+    <div class="layout">
+      <aside>
+        <nav aria-label="On this page">
+          <p class="toc-title">On This Page</p>
+          <ul class="toc-list" id="tocList">
+            <li><a href="#overview"><span class="toc-num">01</span>Overview</a></li>
+            <li><a href="#inputs"><span class="toc-num">02</span>Information You Provide</a></li>
+            <li><a href="#audits"><span class="toc-num">03</span>How Live URL Audits Work</a></li>
+            <li><a href="#storage"><span class="toc-num">04</span>Local Storage &amp; Cookies</a></li>
+            <li><a href="#third-party"><span class="toc-num">05</span>Third-Party Services</a></li>
+            <li><a href="#security"><span class="toc-num">06</span>Data Retention &amp; Security</a></li>
+            <li><a href="#rights"><span class="toc-num">07</span>Your Choices &amp; Rights</a></li>
+            <li><a href="#children"><span class="toc-num">08</span>Children's Privacy</a></li>
+            <li><a href="#changes"><span class="toc-num">09</span>Changes to This Policy</a></li>
+            <li><a href="#contact"><span class="toc-num">10</span>Contact</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main>
+        <section id="overview">
+          <div class="section-head">
+            <div class="section-title"><span class="section-num">01</span><h2>Overview</h2></div>
+            <button class="copy-link" type="button" data-copy="overview">Copy link</button>
+          </div>
+          <p>CWAD SEO Studio is a developer utility suite operated by CodeWithAjoyDas (codewithajoydas.in). This Privacy Policy explains how information is handled when you use our site auditing, SERP simulation, social preview, OG image, favicon, schema, sitemap, robots, and llms.txt tools.</p>
+          <p>We do not sell, rent, or trade your personal information or submitted website data to third parties.</p>
+        </section>
+
+        <section id="inputs">
+          <div class="section-head">
+            <div class="section-title"><span class="section-num">02</span><h2>Information You Provide</h2></div>
+            <button class="copy-link" type="button" data-copy="inputs">Copy link</button>
+          </div>
+          <p>When you use CWAD SEO Studio, you may enter public domain names, page URLs, meta titles, descriptions, JSON-LD fields, text, or SVG artwork into our tools.</p>
+          <p>Preview and code-generation utilities (such as the SERP Simulator, Social Previews, JSON-LD Schema builder, Sitemap &amp; Robots generator, and llms.txt generator) run on the inputs you provide without requiring an account or sign-in.</p>
+        </section>
+
+        <section id="audits">
+          <div class="section-head">
+            <div class="section-title"><span class="section-num">03</span><h2>How Live URL Audits Work</h2></div>
+            <button class="copy-link" type="button" data-copy="audits">Copy link</button>
+          </div>
+          <p>When you run a Full-Site Crawler scan or fetch a live page, the requested public URL is retrieved solely to read publicly accessible HTML, meta tags, Open Graph properties, canonical links, sitemaps, and robots directives needed to produce your report.</p>
+          <p>You should only submit URLs that you own, manage, or are authorized to inspect. Standard server logs (such as IP address, browser type, and request timestamp) may be processed temporarily by hosting infrastructure for reliability, abuse prevention, and rate limiting.</p>
+        </section>
+
+        <section id="storage">
+          <div class="section-head">
+            <div class="section-title"><span class="section-num">04</span><h2>Local Storage &amp; Cookies</h2></div>
+            <button class="copy-link" type="button" data-copy="storage">Copy link</button>
+          </div>
+          <p>We may use browser local storage or essential cookies to remember interface preferences (such as dark or light mode), recent tool inputs, or session-level settings so your workspace feels consistent across visits.</p>
+          <p>You can clear local storage and cookies at any time through your browser settings. We do not use intrusive cross-site advertising cookies.</p>
+        </section>
+
+        <section id="third-party">
+          <div class="section-head">
+            <div class="section-title"><span class="section-num">05</span><h2>Third-Party Services</h2></div>
+            <button class="copy-link" type="button" data-copy="third-party">Copy link</button>
+          </div>
+          <p>Because our tools inspect and link to external websites, third-party domains you scan or visit are governed by their own privacy policies and terms. We are not responsible for the content, availability, or data practices of external sites.</p>
+          <p>If hosting, CDN, or basic traffic-analytics providers are enabled in production, they process minimal technical telemetry strictly to keep the application fast and secure.</p>
+        </section>
+
+        <section id="security">
+          <div class="section-head">
+            <div class="section-title"><span class="section-num">06</span><h2>Data Retention &amp; Security</h2></div>
+            <button class="copy-link" type="button" data-copy="security">Copy link</button>
+          </div>
+          <p>Audit requests and temporary assets are kept only as long as necessary to return results to your browser or protect the service from automated abuse. We use standard transport encryption (HTTPS) and keep data collection minimal by design.</p>
+          <p>No online transmission or storage method is completely immune to risk, so please avoid entering passwords, API keys, private tokens, or confidential business information into any tool input.</p>
+        </section>
+
+        <section id="rights">
+          <div class="section-head">
+            <div class="section-title"><span class="section-num">07</span><h2>Your Choices &amp; Rights</h2></div>
+            <button class="copy-link" type="button" data-copy="rights">Copy link</button>
+          </div>
+          <p>Since CWAD SEO Studio does not require account registration, you can stop using the tools or clear locally stored browser data at any time. Depending on your location (including under India's Digital Personal Data Protection Act, 2023 and applicable global privacy laws), you may also have the right to request access to, correction of, or deletion of any personal data you directly share with us.</p>
+        </section>
+
+        <section id="children">
+          <div class="section-head">
+            <div class="section-title"><span class="section-num">08</span><h2>Children's Privacy</h2></div>
+            <button class="copy-link" type="button" data-copy="children">Copy link</button>
+          </div>
+          <p>CWAD SEO Studio is built for web developers, marketers, and site owners and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+        </section>
+
+        <section id="changes">
+          <div class="section-head">
+            <div class="section-title"><span class="section-num">09</span><h2>Changes to This Policy</h2></div>
+            <button class="copy-link" type="button" data-copy="changes">Copy link</button>
+          </div>
+          <p>We may update this Privacy Policy as we add new utilities, export options, or infrastructure providers. Any changes will be posted on this page with an updated revision date at the top.</p>
+        </section>
+
+        <section id="contact" class="contact-card">
+          <div class="section-head">
+            <div class="section-title"><span class="section-num">10</span><h2>Contact</h2></div>
+            <button class="copy-link" type="button" data-copy="contact">Copy link</button>
+          </div>
+          <p>If you have questions about this Privacy Policy or how CWAD SEO Studio processes data, reach out through CodeWithAjoyDas.</p>
+          <div class="contact-links">
+            <a class="mono-link" href="https://codewithajoydas.in" target="_blank" rel="noopener noreferrer">codewithajoydas.in</a>
+            <span class="updated">Nagaon, Assam, India</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <div class="footer-links">
+        <span>CWAD SEO Studio</span>
+        <a href="/">Home</a>
+        <a class="current" href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+      <span style="font-family: var(--font-mono);">Built by CodeWithAjoyDas</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const savedTheme = localStorage.getItem("cwad-legal-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        root.setAttribute("data-theme", savedTheme);
+      }
+
+      function updateThemeLabel() {
+        const isLight = root.getAttribute("data-theme") === "light";
+        themeToggle.textContent = isLight ? "Dark mode" : "Light mode";
+      }
+
+      updateThemeLabel();
+      themeToggle.addEventListener("click", function () {
+        const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("cwad-legal-theme", next);
+        updateThemeLabel();
+      });
+
+      document.getElementById("printBtn").addEventListener("click", function () {
+        window.print();
+      });
+
+      document.querySelectorAll(".copy-link").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const id = btn.getAttribute("data-copy");
+          const url = window.location.origin + window.location.pathname + "#" + id;
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(url).then(function () {
+              const original = btn.textContent;
+              btn.textContent = "Copied";
+              setTimeout(function () { btn.textContent = original; }, 1400);
+            });
+          }
+        });
+      });
+
+      const tocLinks = Array.from(document.querySelectorAll("#tocList a"));
+      const sections = tocLinks
+        .map(function (link) { return document.querySelector(link.getAttribute("href")); })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window && sections.length) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              tocLinks.forEach(function (a) { a.classList.remove("active"); });
+              const active = document.querySelector('#tocList a[href="#' + entry.target.id + '"]');
+              if (active) active.classList.add("active");
+            }
+          });
+        }, { rootMargin: "-20% 0px -65% 0px" });
+
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+    })();
+  </script>
+</body>
+</html>
