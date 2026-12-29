@@ -1,103 +1,33 @@
-// src/app/sitemap.ts
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo-metadata";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-  {
-    url: "https://cwad-seo-studio.codewithajoydas.in/audit",
-    lastModified: new Date("2026-12-29"),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  },
-  {
-    url: "https://cwad-seo-studio.codewithajoydas.in",
-    lastModified: new Date("2026-12-29"),
-    changeFrequency: "daily",
-    priority: 1,
-  },
-  {
-    url: "https://cwad-seo-studio.codewithajoydas.in/serp",
-    lastModified: new Date("2026-12-29"),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  },
-  {
-    url: "https://cwad-seo-studio.codewithajoydas.in/social",
-    lastModified: new Date("2026-12-29"),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  },
-  {
-    url: "https://cwad-seo-studio.codewithajoydas.in/og-studio",
-    lastModified: new Date("2026-12-29"),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  },
-  {
-    url: "https://cwad-seo-studio.codewithajoydas.in/favicons",
-    lastModified: new Date("2026-12-29"),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  },
-  {
-    url: "https://cwad-seo-studio.codewithajoydas.in/schema",
-    lastModified: new Date("2026-12-29"),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  },
-  {
-    url: "https://cwad-seo-studio.codewithajoydas.in/llms-txt",
-    lastModified: new Date("2026-12-29"),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  },
-  {
-    url: "https://cwad-seo-studio.codewithajoydas.in/sitemap-robots",
-    lastModified: new Date("2026-12-29"),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  },
-  {
-    url: "https://cwad-seo-studio.codewithajoydas.in/manifest",
-    lastModified: new Date("2026-12-29"),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  },
-  {
-    url: "https://cwad-seo-studio.codewithajoydas.in/indexing",
-    lastModified: new Date("2026-12-29"),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  },
-  {
-    url: "https://cwad-seo-studio.codewithajoydas.in/meta-tags",
-    lastModified: new Date("2026-12-29"),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  },
-  {
-    url: "https://cwad-seo-studio.codewithajoydas.in/redirects",
-    lastModified: new Date("2026-12-29"),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  },
-  {
-    url: "https://cwad-seo-studio.codewithajoydas.in/keywords",
-    lastModified: new Date("2026-12-29"),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  },
-  {
-    url: "https://cwad-seo-studio.codewithajoydas.in/privacy.html",
-    lastModified: new Date("2026-12-29"),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  },
-  {
-    url: "https://cwad-seo-studio.codewithajoydas.in/terms_of_service.html",
-    lastModified: new Date("2026-12-29"),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }
-  ];
+  const pages = [
+    { path: "/", priority: 1, changeFrequency: "daily" },
+    { path: "/audit", priority: 0.8, changeFrequency: "weekly" },
+    { path: "/favicons", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/indexing", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/keywords", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/llms-txt", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/manifest", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/meta-tags", priority: 0.8, changeFrequency: "weekly" },
+    { path: "/og-studio", priority: 0.8, changeFrequency: "weekly" },
+    { path: "/redirects", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/schema", priority: 0.8, changeFrequency: "weekly" },
+    { path: "/serp", priority: 0.8, changeFrequency: "weekly" },
+    { path: "/sitemap-robots", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/social", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
+    {
+      path: "/terms_of_service.html",
+      priority: 0.3,
+      changeFrequency: "yearly",
+    },
+  ] as const;
+
+  return pages.map((page) => ({
+    url: new URL(page.path, SITE_URL).toString(),
+    changeFrequency: page.changeFrequency,
+    priority: page.priority,
+  }));
 }

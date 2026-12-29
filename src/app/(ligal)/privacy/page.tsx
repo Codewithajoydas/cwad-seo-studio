@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { createPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-    title: "Privacy Policy | CWAD SEO Studio",
-    description:
-        "How CWAD SEO Studio handles submitted URLs, generated assets, browser storage, and site analytics.",
-};
+export const metadata = createPageMetadata(
+    "Privacy Policy",
+    "How CWAD SEO Studio handles submitted URLs, generated assets, browser storage, and site analytics.",
+    "/privacy",
+);
 
 const LAST_UPDATED = "December 28, 2026";
 
